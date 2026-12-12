@@ -39,9 +39,10 @@ object {
 }
 
 button {
+  text-wrap: nowrap;
+  text-box: trim-both cap alphabetic;
   background: none;
   cursor: pointer;
-  text-box: trim-both cap alphabetic;
 }
 
 button,

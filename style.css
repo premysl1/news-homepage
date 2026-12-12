@@ -122,14 +122,9 @@ nav:not(#mobile-nav) {
   }
 }
 
-main {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 60px;
-}
-
 div:has(> article) {
   flex: 2;
+  margin-bottom: 60px;
   display: flex;
   flex-wrap: wrap;
   gap: 30px;
@@ -137,8 +132,11 @@ div:has(> article) {
 
 article {
   flex: 2;
+  display: flex;
+  flex-direction: column;
 
   > section {
+    flex: 1;
     margin-top: 1rlh;
     display: flex;
     flex-wrap: wrap;
@@ -147,15 +145,20 @@ article {
     > h1 {
       flex: 1;
       min-width: 30rch;
+      display: flex;
+      align-items: center;
       font-size: xxx-large;
       font-weight: 800;
     }
 
     > div {
       flex: 1;
-      min-width: 20ch;
-
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      
       > button {
+        width: fit-content;
         margin-top: 1rlh;
         padding: 0.9rlh 1.25rlh;
         font-size: 0.9rem;

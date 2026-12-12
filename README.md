@@ -41,6 +41,7 @@ To avoid using `width` and `height` for images in flexbox layouts.
 2. Setting `flex` property to multiple children in a given flex layout to allow some take more space than others.
 3. Custom lists using CSS counter function, `content` and `counter-increment`.
 4. How to make mobile navigation using `position: fixed`.
+5. Basics of `srcset` and `sizes`.
 
 ### AI Collaboration
 
