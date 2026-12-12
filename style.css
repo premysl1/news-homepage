@@ -16,12 +16,13 @@
 }
 
 body {
-  padding: 5% 10%;
+  padding: max(40px, 3.25%) 10%;
   font-family: Inter;
   background: #FEFDF9;
 }
 
 p {
+  font-size: 15px;
   color: var(--neutral-dark-grayish-blue);
 }
 
@@ -48,7 +49,7 @@ nav:not(#mobile-nav) {
 }
 
 #mobile-nav {
-  width: 66.66%;
+  width: 66.6%;
   height: 100vh;
   position: fixed;
   top: 0;
@@ -79,13 +80,44 @@ nav:not(#mobile-nav) {
   }
 }
 
-@media (width < 42rem) {
+nav:not(#mobile-nav) > ul > li {
+  padding: 8px;
+  transition: background 0.4s;
+
+  &:hover {
+    background: var(--neutral-very-dark-blue);
+
+    & > a {
+      color: var(--neutral-off-white);
+    }
+  }
+}
+
+#open-mobile-nav,
+#close-mobile-nav {
+  padding: 8px;
+  transition: background 0.2s;
+
+  &:hover {
+    background: var(--primary-red);
+  }
+
+  &:active {
+    background: var(--primary-orange);
+  }
+}
+
+@media (width < 47rem) {
   nav:not(#mobile-nav) > ul {
     display: none;
   }
 
   nav:not(#mobile-nav) > button {
-    display: block;
+    display: initial;
+  }
+
+  #mobile-nav {
+    display: initial;
   }
 }
 
@@ -95,11 +127,18 @@ main {
   gap: 60px;
 }
 
+div:has(> article) {
+  flex: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
 article {
   flex: 2;
 
   > section {
-    margin: 1rlh 0;
+    margin-top: 1rlh;
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
@@ -117,13 +156,19 @@ article {
 
       > button {
         margin-top: 1rlh;
-        padding: 0.75rlh 1rlh;
-        font-weight: 700;
+        padding: 0.9rlh 1.25rlh;
+        font-size: 0.9rem;
+        font-weight: 800;
         background: var(--primary-red);
         text-transform: uppercase;
+        letter-spacing: 0.25ch;
+        transition: background 0.2s;
+
+        &:hover {
+          background: var(--primary-orange);
+        }
       }
     }
-
   }
 }
 
@@ -138,6 +183,7 @@ article {
 
   h2 {
     margin-bottom: 1lh;
+    font-size: xx-large;
     color: var(--primary-orange);
   }
 
@@ -151,8 +197,12 @@ article {
     height: 1px;
     margin: 1lh 0;
     display: block;
-    background: grey;
+    background: var(--neutral-dark-grayish-blue);
   }
+}
+
+section:has(> #trending) {
+  width: 100%;
 }
 
 #trending {
@@ -167,7 +217,7 @@ article {
     gap: 25px;
     counter-increment: trending;
 
-    > div > img {
+    > a > img {
       max-width: 10.5ch;
     }
 
@@ -176,7 +226,7 @@ article {
         &::before {
           margin-bottom: 0.5lh;
           display: block;
-          content: '0'counter(trending);
+          content: '0'counter(trending) / '';
           font-size: xx-large;
           color: var(--primary-red);
         }

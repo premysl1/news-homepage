@@ -26,10 +26,10 @@
       <li><a href="">Categories</a></li>
     </ul>
   </nav>
-  <nav id="mobile-nav">
+  <nav id="mobile-nav" hidden>
     <div>
       <button id="close-mobile-nav">
-        <img src="./assets/images/icon-menu-close.svg" alt="">
+        <img src="./assets/images/icon-menu-close.svg" alt=""> 
       </button>
     </div>
     <ul>
@@ -41,13 +41,14 @@
     </ul>
   </nav>
   <main>
+    <div>
       <article>
         <div>
           <img
             src="./assets/images/image-web-3-desktop.jpg"
             alt=""
-            srcset="./assets/images/image-web-3-desktop.jpg, ./assets/images/image-web-3-mobile.jpg"
-            sizes=""
+            srcset="./assets/images/image-web-3-desktop.jpg 1460w, ./assets/images/image-web-3-mobile.jpg 686w"
+            sizes="(max-width: 1388px) 686px"
           >
         </div>
         <section>
@@ -79,41 +80,44 @@
           </li>
         </ul>
       </section>
+    </div>
     
-    <ol id="trending">
-      <li>
-        <div>
-          <img src="./assets/images/image-retro-pcs.jpg" alt="Retro gaming technologies arranged on a table.">
-        </div>
-        <hgroup>
-          <h3><a href="">Reviving Retro PCs</a></h3>
-          <p>What happens when old PCs are given modern upgrades?</p>
-        </hgroup>
-      </li>
-      <li>
-        <div>
-          <img src="./assets/images/image-top-laptops.jpg" alt="Closeup on a backlit laptop keyboard.">
-        </div>
-        <hgroup>
-          <h3><a href="">Top 10 Laptops of 2022</a></h3>
-          <p>Our best picks for various needs and budgets.</p>
-        </hgroup>
-      </li>
-      <li>
-        <div>
-          <img src="./assets/images/image-gaming-growth.jpg" alt="Gaming controller hovering in the air on top of an open palm.">
-        </div>
-        <hgroup>
-          <h3><a href="">The Growth of Gaming</a></h3>
-          <p>How the pandemic has sparked fresh opportunities.</p>
-        </hgroup>
-      </li>
-    </ol>
+    <section>
+      <ol id="trending">
+        <li>
+          <a href="">
+            <img src="./assets/images/image-retro-pcs.jpg" alt="Retro gaming technologies arranged on a table.">
+          </a>
+          <hgroup>
+            <h3><a href="">Reviving Retro PCs</a></h3>
+            <p>What happens when old PCs are given modern upgrades?</p>
+          </hgroup>
+        </li>
+        <li>
+          <a href="">
+            <img src="./assets/images/image-top-laptops.jpg" alt="Closeup on a backlit laptop keyboard.">
+          </a>
+          <hgroup>
+            <h3><a href="">Top 10 Laptops of 2022</a></h3>
+            <p>Our best picks for various needs and budgets.</p>
+          </hgroup>
+        </li>
+        <li>
+          <a href="">
+            <img src="./assets/images/image-gaming-growth.jpg" alt="Gaming controller hovering in the air on top of an open palm.">
+          </a>
+          <hgroup>
+            <h3><a href="">The Growth of Gaming</a></h3>
+            <p>How the pandemic has sparked fresh opportunities.</p>
+          </hgroup>
+        </li>
+      </ol>
+    </section>
   </main>
-  <script src="script.js"></script>
   <!--<footer class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
     Coded by <a href="#">premysl1</a>.
   </footer>-->
+  <script src="script.js"></script>
 </body>
 </html>
