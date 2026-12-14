@@ -17,9 +17,16 @@
 }
 
 body {
-  padding: max(40px, 3.25%) 10%;
+  padding-block: 40px 80px;
+  padding-inline: 10%;
   font-family: Inter;
   background: var(--body-bg);
+}
+
+@media (width > 50rem) {
+  body {
+    padding-inline: 12.5%;
+  }
 }
 
 p {
@@ -32,7 +39,7 @@ a {
 }
 
 nav:not(#mobile-nav) {
-  margin-bottom: 40px;
+  margin-block: 60px;
   display: flex;
   justify-content: space-between;
 
@@ -52,13 +59,9 @@ nav:not(#mobile-nav) {
 
       > a {
         color: var(--neutral-dark-grayish-blue);
-      }
 
-      &:hover {
-        background: var(--neutral-very-dark-blue);
-
-        & > a {
-          color: var(--neutral-off-white);
+        &:hover {
+          color: var(--primary-red);
         }
       }
     }
@@ -71,7 +74,7 @@ nav:not(#mobile-nav) {
   position: fixed;
   top: 0;
   right: 0;
-  padding: 30px;;
+  padding: 30px;
   background: var(--body-bg);
   transform: translateX(100%);
   transition: transform 0.3s ease;
@@ -81,13 +84,13 @@ nav:not(#mobile-nav) {
   }
 
   > div {
-    margin-bottom: 6lh;
+    margin-block-end: 6lh;
     display: flex;
     justify-content: end;
   }
 
   > ul > li {
-    margin: 1lh 0;
+    margin-block: 1lh;
     font-size: larger;
 
     > a {
@@ -99,15 +102,6 @@ nav:not(#mobile-nav) {
 #open-mobile-nav,
 #close-mobile-nav {
   padding: 8px;
-  transition: background 0.2s;
-
-  &:hover {
-    background: var(--primary-red);
-  }
-
-  &:active {
-    background: var(--primary-orange);
-  }
 }
 
 @media (width < 47rem) {
@@ -125,8 +119,7 @@ nav:not(#mobile-nav) {
 }
 
 div:has(> article) {
-  flex: 2;
-  margin-bottom: 60px;
+  margin-block-end: 60px;
   display: flex;
   flex-wrap: wrap;
   gap: 30px;
@@ -139,17 +132,16 @@ article {
 
   > section {
     flex: 1;
-    margin-top: 1rlh;
+    margin-block-start: 30px;
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
 
     > h1 {
       flex: 1;
-      min-width: 30rch;
       display: flex;
       align-items: center;
-      font-size: xxx-large;
+      font-size: 3.25rem;
       font-weight: 800;
     }
 
@@ -158,25 +150,22 @@ article {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      
+
       > button {
         width: fit-content;
-        margin-top: 1rlh;
-        padding: 0.9rlh 1.25rlh;
+        margin-block-start: 1rlh;
+        padding: 1rlh 2rlh;
         font-size: 0.9rem;
-        font-weight: 800;
+        font-weight: 700;
         background: var(--primary-red);
         text-transform: uppercase;
         letter-spacing: 0.25ch;
         transition: background 0.2s;
 
+        &:hover,
         &:focus {
-          outline: 5px solid var(--primary-orange);
-          outline-offset: -5px;
-        }
-
-        &:hover {
-          background: var(--primary-orange);
+          background: var(--neutral-very-dark-blue);
+          color: var(--neutral-off-white);
         }
       }
     }
@@ -184,39 +173,44 @@ article {
 }
 
 #new {
+  min-width: 30ch;
+  max-width: 40ch;
   flex: 1;
-  min-width: 30rch;
-  padding: 40px 20px;
+  padding: 1.5rlh 20px;
   display: flex;
   flex-direction: column;
   background: #00001A;
   color: var(--neutral-off-white);
 
   h2 {
-    margin-bottom: 1lh;
-    font-size: xx-large;
+    margin-block-end: 1.5rlh;
+    font-size: 2.25rem;
     color: var(--primary-orange);
   }
 
-  h3 {
-    margin-bottom: 0.25lh;
-  }
-
   li {
-    > a {
-      color: white;
-    }
-
     &:not(:first-child)::before {
       content: '';
       width: 100%;
       height: 1px;
-      margin: 1lh 0;
+      margin-block: 1.75lh;
       display: block;
       background: var(--neutral-dark-grayish-blue);
     }
-  }
 
+    > a {
+      color: white;
+
+      :hover {
+        color: var(--primary-orange);
+      }
+    }
+
+    > p {
+      margin-block-start: 0.5lh;
+      color: rgb(200, 200, 200);
+    }
+  }
 }
 
 section:has(> #trending) {
@@ -232,32 +226,36 @@ section:has(> #trending) {
   > li {
     height: fit-content;
     display: flex;
+    align-items: center;
     gap: 25px;
     counter-increment: trending;
 
     > a > img {
-      max-width: 10.5ch;
+      max-width: 10ch;
     }
 
     > hgroup {
       > h3 {
         &::before {
-          margin-bottom: 0.5lh;
           display: block;
           content: '0'counter(trending) / '';
           font-size: xx-large;
           color: var(--primary-red);
         }
-  
+
         > a {
           display: block;
-          margin-bottom: 0.5lh;
+          margin-block: 0.5lh;
           color: var(--neutral-very-dark-blue);
+
+          &:hover {
+            color: var(--primary-red);
+          }
         }
       }
 
       > p {
-        max-width: 30ch;
+        max-width: 20ch;
       }
     }
   }
